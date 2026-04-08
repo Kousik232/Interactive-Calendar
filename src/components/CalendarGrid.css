@@ -1,0 +1,108 @@
+.calendar-grid-container {
+  flex: 1;
+  padding: 20px 30px;
+  background-color: var(--bg-main);
+  display: flex;
+  flex-direction: column;
+}
+
+.weekdays-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 12px;
+}
+
+.weekday-header {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.weekday-header.weekend {
+  color: var(--primary);
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: 40px;
+  gap: 4px 0;
+}
+
+.day-cell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  z-index: 1;
+  transition: all 0.2s ease;
+}
+
+.day-number {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  z-index: 2;
+  transition: all 0.2s ease;
+}
+
+.day-cell:hover .day-number {
+  background-color: var(--bg-secondary);
+}
+
+.other-month {
+  color: #e0e0e0;
+  pointer-events: none;
+}
+
+.weekend-day {
+  color: var(--primary);
+}
+
+.selected-start .day-number,
+.selected-end .day-number,
+.selected .day-number {
+  background-color: var(--primary);
+  color: white;
+}
+
+.selected-start:hover .day-number,
+.selected-end:hover .day-number {
+  background-color: var(--primary-hover);
+}
+
+.selected-between {
+  background-color: rgba(18, 143, 220, 0.1);
+}
+
+.selected-start::after,
+.selected-end::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 32px;
+  width: 50%;
+  background-color: rgba(18, 143, 220, 0.1);
+  z-index: 0;
+}
+
+.selected-start::after {
+  right: 0;
+}
+
+.selected-end::after {
+  left: 0;
+}
+
+.selected-start.selected-end::after {
+  display: none;
+}

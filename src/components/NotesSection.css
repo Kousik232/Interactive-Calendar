@@ -1,0 +1,56 @@
+.notes-container {
+  width: 200px;
+  padding: 20px 0 20px 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.notes-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.notes-input-wrapper {
+  flex: 1;
+  position: relative;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    #e0e0e0 27px,
+    #e0e0e0 28px
+  );
+  background-attachment: local;
+}
+
+.notes-textarea {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  resize: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 28px;
+  color: var(--text-main);
+  outline: none;
+  padding: 0;
+  margin: 0;
+}
+
+.notes-textarea::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .notes-container {
+    width: 100%;
+    padding: 20px 30px;
+  }
+  
+  .notes-input-wrapper {
+    min-height: 150px;
+  }
+}
